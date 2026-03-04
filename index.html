@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAflow | AI-Powered GST Filing & Practice Management for CAs</title>
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="CAflow | One platform replaces your 4-7 CA tools">
+    <meta property="og:description"
+        content="AI extraction from ANY format — Tally, PDF, photo, Excel — to clean GSTR-1 in minutes. Free forever for 10 GSTINs.">
+    <meta property="og:image" content="./caflow_logo.png">
+    <meta property="og:url" content="https://caflow.in">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CAflow | AI-Powered GST Filing for CAs">
+    <meta name="twitter:description"
+        content="AI extraction from ANY format to clean GSTR-1 in minutes. Free forever for 10 GSTINs.">
+    <meta name="twitter:image" content="./caflow_logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./caflow_favicon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1E3A5F',
+                        'navy-light': '#2A4F7A',
+                        green: '#4CAF50',
+                        'green-dark': '#3d8c40',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gradient-navy {
+            background: linear-gradient(135deg, #1E3A5F 0%, #2A4F7A 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .count-up {
+            animation: countUp 0.6s ease-out forwards;
+        }
+
+        /* FAQ accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            padding-top: 12px;
+            opacity: 1;
+        }
+
+        .faq-item.active .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-chevron {
+            transition: transform 0.3s ease;
+        }
+        .faq-item button {
+            min-height: 48px;
+        }
+
+        /* Workflow timeline */
+        .workflow-step {
+            position: relative;
+        }
+        .workflow-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -1.5rem;
+            width: 1.5rem;
+            height: 2px;
+            background: #4CAF50;
+        }
+        .workflow-step:last-child::after {
+            display: none;
+        }
+
+        /* Pricing popular badge */
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        /* WhatsApp Chat Mockup */
+        .wa-phone {
+            background: #ECE5DD;
+            border-radius: 1.5rem;
+            border: 2px solid #333;
+            overflow: hidden;
+            max-width: min(340px, 100%);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+        .wa-phone-header {
+            background: #075E54;
+            color: white;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .wa-phone-header::before {
+            content: '';
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            flex-shrink: 0;
+        }
+        .wa-bubble-in {
+            background: white;
+            border-radius: 0 12px 12px 12px;
+            padding: 8px 12px;
+            margin: 6px 40px 6px 12px;
+            font-size: 13px;
+            line-height: 1.4;
+            position: relative;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+        }
+        .wa-bubble-out {
+            background: #DCF8C6;
+            border-radius: 12px 0 12px 12px;
+            padding: 8px 12px;
+            margin: 6px 12px 6px 40px;
+            font-size: 13px;
+            line-height: 1.4;
+            position: relative;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+        }
+        .wa-bubble-time {
+            font-size: 10px;
+            color: #999;
+            text-align: right;
+            margin-top: 4px;
+        }
+        /* Nav scroll-spy active */
+        .nav-active {
+            color: #4CAF50 !important;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 2px;
+        }
+    </style>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+</head>
+
+<body class="bg-[#FAFAFA] text-gray-900 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-100 py-4 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <img src="./caflow_logo.png" alt="CAflow Logo"
+                    class="h-12 sm:h-14 md:h-16 w-auto object-contain drop-shadow-sm">
+            </a>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#features" id="nav-features" class="text-sm font-medium text-gray-600 hover:text-green transition">Features</a>
+                <a href="#how-it-works" id="nav-how-it-works" class="text-sm font-medium text-gray-600 hover:text-green transition">How It Works</a>
+                <a href="#pricing" id="nav-pricing" class="text-sm font-medium text-gray-600 hover:text-green transition">Pricing</a>
+                <a href="#faq" id="nav-faq" class="text-sm font-medium text-gray-600 hover:text-green transition">FAQ</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="mailto:contact@caflow.in"
+                    class="text-sm font-medium text-gray-500 hover:text-green hidden lg:inline-block">contact@caflow.in</a>
+                <a href="https://wa.me/919164901057?text=START" target="_blank"
+                    class="bg-green hover:bg-green-dark text-white font-semibold py-2.5 px-6 rounded-lg transition shadow-sm">
+                    Start Free
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+
+        <!-- Hero Section -->
+        <section class="py-20 lg:py-28 bg-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-10 right-10 w-96 h-96 bg-green rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 left-10 w-72 h-72 bg-navy rounded-full blur-3xl"></div>
+            </div>
+            <div class="max-w-6xl mx-auto px-4 relative z-10">
+                <div class="max-w-3xl mx-auto text-center">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green/10 text-green text-sm font-semibold border border-green/20 mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green"></span>
+                        </span>
+                        Free Forever &mdash; 10 GSTINs + Automated Document Collection via WhatsApp
+                    </div>
+                    <h1
+                        class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy mb-6 leading-tight">
+                        Stop typing invoices.<br><span class="text-green">Start reviewing them.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-4 leading-relaxed max-w-2xl mx-auto">
+                        Your staff spends 14 hours per GSTIN on data entry every month. Forward documents on WhatsApp &mdash; <strong class="text-navy">AI extracts everything</strong>. You review and file in minutes.
+                    </p>
+                    <p class="text-sm text-gray-500 mb-8 max-w-xl mx-auto italic">
+                        "No existing tool takes a raw PDF invoice, extracts all fields via AI, and writes into the CA's Excel format &mdash; all from a WhatsApp forward."
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="https://wa.me/919164901057?text=START" target="_blank"
+                            class="bg-green hover:bg-green-dark text-white text-lg font-bold py-4 px-10 rounded-xl transition shadow-lg shadow-green/20 transform hover:-translate-y-0.5 inline-flex items-center justify-center gap-2">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            Start Free on WhatsApp
+                        </a>
+                        <a href="#how-it-works"
+                            class="bg-white hover:bg-gray-50 text-navy border border-gray-200 text-lg font-semibold py-4 px-10 rounded-xl transition shadow-sm">
+                            See how it works
+                        </a>
+                    </div>
+                    <p class="mt-5 text-sm text-gray-400">Setup in 10 minutes. No credit card. No software to install.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Bar -->
+        <section class="bg-navy py-6">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-2xl md:text-3xl font-extrabold text-white count-up">95%+</div>
+                        <div class="text-xs md:text-sm text-gray-400 mt-1">AI extraction<br>accuracy</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl md:text-3xl font-extrabold text-green count-up">14h &rarr; 10m</div>
+                        <div class="text-xs md:text-sm text-gray-400 mt-1">Data entry<br>replaced</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl md:text-3xl font-extrabold text-white count-up">25+</div>
+                        <div class="text-xs md:text-sm text-gray-400 mt-1">Pre-filing<br>validations</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl md:text-3xl font-extrabold text-green count-up">Free 10</div>
+                        <div class="text-xs md:text-sm text-gray-400 mt-1">GSTINs forever<br>+ auto doc collection via WhatsApp</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="py-20 bg-[#FAFAFA]">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">Your practice is stuck in manual mode</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Every CA knows this pain. Your tools automate filing &mdash; but the 80% of work BEFORE filing is still manual.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-3">14-27 hours per GSTIN per month</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Typing invoice data from PDFs, photos, Tally exports. Article clerks cost Rs 20-25K/month &mdash; for just 15-20 GSTINs. With errors.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-14 h-14 bg-amber-50 rounded-xl flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-3">Chasing clients for documents</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Calling, emailing, waiting 3 days for Excel lists. Bank statements arrive late. Every month, the same cycle.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-3">4-7 disconnected tools</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Tally for books, Excel for working papers, portal for filing, WhatsApp for clients, email for banks. Nothing talks to anything.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">How CAflow works</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Three steps. Any document format. From WhatsApp forward to filed return.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Step 1 -->
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                            <span class="text-2xl font-extrabold text-green">1</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-3">Forward on WhatsApp</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Forward invoices (PDF, photo, Excel, Tally export) on WhatsApp. Or install our 2-minute Tally sync script &mdash; data flows automatically.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                            <span class="text-2xl font-extrabold text-green">2</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-3">AI extracts &amp; validates</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">AI reads every field &mdash; GSTIN, HSN, amounts, tax rates. 25+ automatic checks catch errors: wrong GSTIN, duplicates, tax mismatches, IGST vs CGST+SGST.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                            <span class="text-2xl font-extrabold text-green">3</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-3">Review, approve, file</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Review on your dashboard with confidence scores (green/yellow/red). Fix in 2 clicks. Download in YOUR Excel format. File via GSP API with your OTP.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WhatsApp Demo -->
+        <section class="py-20 bg-[#FAFAFA]">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="flex-1 max-w-lg">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-6">Your WhatsApp becomes a GST office</h2>
+                        <p class="text-gray-600 leading-relaxed mb-4">Forward any invoice &mdash; PDF, photo, Excel, Tally export. CAflow's AI extracts every field, validates GSTINs, catches duplicates, and confirms results back on WhatsApp.</p>
+                        <ul class="space-y-3 text-sm text-gray-500">
+                            <li class="flex items-start gap-2"><span class="text-green mt-0.5">&#10003;</span> Forward PDF → AI extracts all invoice fields</li>
+                            <li class="flex items-start gap-2"><span class="text-green mt-0.5">&#10003;</span> Confidence scores: Green / Yellow / Red per field</li>
+                            <li class="flex items-start gap-2"><span class="text-green mt-0.5">&#10003;</span> Send STATUS → get morning report on WhatsApp</li>
+                        </ul>
+                    </div>
+                    <div class="wa-phone mx-auto" data-aos="fade-left">
+                        <div class="wa-phone-header">CAflow GST Assistant</div>
+                        <div class="p-3 space-y-1">
+                            <div class="wa-bubble-out">
+                                <em>[Forwards invoice PDF]</em>
+                                <div class="wa-bubble-time">9:15 AM</div>
+                            </div>
+                            <div class="wa-bubble-in">
+                                &#10003; <strong>3 invoices extracted</strong> from Sharma Traders<br><br>
+                                1. INV-2041 &mdash; Rs 1,25,000 (B2B)<br>
+                                &nbsp;&nbsp;GSTIN: 29AABCS1234F1Z5 &#9989;<br>
+                                &nbsp;&nbsp;HSN: 8471 | IGST: 18%<br>
+                                &nbsp;&nbsp;Confidence: <span class="text-green font-bold">Green</span><br><br>
+                                2. INV-2042 &mdash; Rs 48,500 (B2B)<br>
+                                &nbsp;&nbsp;GSTIN: 27AAACH5678R1ZP &#9989;<br>
+                                &nbsp;&nbsp;HSN: 9988 | CGST+SGST: 9%+9%<br>
+                                &nbsp;&nbsp;Confidence: <span class="text-green font-bold">Green</span><br><br>
+                                3. INV-2043 &mdash; Rs 12,000 (B2C)<br>
+                                &nbsp;&nbsp;Confidence: <span class="text-amber-500 font-bold">Yellow</span> ⚠️<br>
+                                &nbsp;&nbsp;<em>HSN code unclear &mdash; please verify</em>
+                                <div class="wa-bubble-time">9:16 AM</div>
+                            </div>
+                            <div class="wa-bubble-out">
+                                STATUS
+                                <div class="wa-bubble-time">Next morning</div>
+                            </div>
+                            <div class="wa-bubble-in">
+                                📊 <strong>Morning Report</strong><br>
+                                GSTINs processed: 12/45<br>
+                                Invoices today: 28 (24 Green, 3 Yellow, 1 Red)<br>
+                                Pending client docs: 8 GSTINs<br>
+                                Filing deadline: 11th March
+                                <div class="wa-bubble-time">9:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Document Collection Engine (Flagship Free Feature) -->
+        <section class="py-16 bg-green/5 border-y-2 border-green/20">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center gap-10" data-aos="fade-up">
+                    <div class="flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green/10 text-green text-xs font-bold border border-green/20 mb-4 uppercase tracking-wider">
+                            Free with every plan
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-navy mb-4">Automated Document Collection over WhatsApp</h2>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Stop calling clients for documents. CAflow automatically chases them on WhatsApp &mdash; at 10, 5, and 2 days before every deadline. If they don't respond, escalation kicks in.
+                        </p>
+                        <p class="text-sm text-gray-500 mb-6 leading-relaxed">
+                            This alone replaces hours of phone calls every month. Most tools charge Rs 3,000-5,000/year for automated document collection alone. <strong class="text-navy">With CAflow, it's free on every plan &mdash; including Free Forever.</strong>
+                        </p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-700">WhatsApp reminders at <strong>10 / 5 / 2 days</strong> before GSTR-1, 3B, TDS, PT deadlines</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-700">Auto-escalation if clients ignore reminders</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-700">No limit on clients &mdash; unlimited document chasing, forever</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-700">Configurable schedules &amp; deadline tracking</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex-shrink-0 w-full md:w-80">
+                        <div class="bg-white rounded-2xl p-6 border border-green/20 shadow-lg">
+                            <div class="text-center mb-4">
+                                <div class="w-14 h-14 bg-green/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                                </div>
+                                <p class="text-sm text-gray-500">Standalone value</p>
+                                <p class="text-2xl font-extrabold text-navy">Rs 3,000-5,000<span class="text-sm font-normal text-gray-500">/yr</span></p>
+                                <p class="text-lg font-bold text-green mt-1">FREE with CAflow</p>
+                            </div>
+                            <a href="https://wa.me/919164901057?text=START" target="_blank"
+                                class="block w-full text-center bg-green hover:bg-green-dark text-white font-semibold py-3 rounded-lg transition text-sm">
+                                Start Collecting Documents Free
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Workflow Visual -->
+        <section class="py-16 bg-navy">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Your day with CAflow</h2>
+                    <p class="text-gray-400 max-w-xl mx-auto">From morning briefing to filed return &mdash; CAflow organizes your entire practice.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-green font-bold text-lg mb-2">9:00 AM</div>
+                        <h4 class="text-white font-semibold mb-2">AI Morning Briefing</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">WhatsApp message: "GSTR-1 due in 3 days. 5 clients ready. 2 pending documents. 1 mismatch to resolve."</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-green font-bold text-lg mb-2">9:30 AM</div>
+                        <h4 class="text-white font-semibold mb-2">Dashboard Action Queue</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Open dashboard &mdash; action queue tells you exactly what to do next. Filing calendar. Client drill-down. Priority sorted.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-green font-bold text-lg mb-2">On-the-go</div>
+                        <h4 class="text-white font-semibold mb-2">WhatsApp Task Board</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Send STATUS &mdash; instant overview. DUE &mdash; what's due this week. PENDING &mdash; who hasn't sent data. All from your phone.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up" data-aos-delay="400">
+                        <div class="text-green font-bold text-lg mb-2">Filing Day</div>
+                        <h4 class="text-white font-semibold mb-2">25+ Validations</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Auto-checks catch every error before you file. Wrong GSTIN? Duplicate invoice? Tax rate mismatch? Caught &mdash; before it reaches the portal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="py-20 bg-[#FAFAFA]">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">Everything your practice needs</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">One platform replaces your 4-7 CA tools. Core features free &mdash; advanced features unlock as you grow.</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- Feature 1 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Invoice Extraction</h4>
+                        <p class="text-xs text-gray-500">PDF, photo, Excel &rarr; structured data. 95%+ accuracy.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="150">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Bank Statements</h4>
+                        <p class="text-xs text-gray-500">Auto-categorize transactions. AI learns your patterns.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Tally Sync</h4>
+                        <p class="text-xs text-gray-500">Auto-sync every morning. 2-min install.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="250">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">25+ Validations</h4>
+                        <p class="text-xs text-gray-500">Catch GSTIN, HSN, tax errors before filing.</p>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">2B Reconciliation</h4>
+                        <p class="text-xs text-gray-500">Auto-match books vs GSTR-2B. Smart resolution.</p>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">WhatsApp Commands</h4>
+                        <p class="text-xs text-gray-500">8 commands: STATUS, DUE, PENDING &amp; more.</p>
+                    </div>
+                    <!-- Feature 7 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="150">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Morning Briefing</h4>
+                        <p class="text-xs text-gray-500">Daily 9 AM: deadlines, actions, mismatches.</p>
+                    </div>
+                    <!-- Feature 8 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">CA Dashboard</h4>
+                        <p class="text-xs text-gray-500">Clients, filings, staff — one screen.</p>
+                    </div>
+                    <!-- Feature 9 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="250">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Auto Reminders</h4>
+                        <p class="text-xs text-gray-500">Chase clients for GSTR-1, 3B, TDS docs.</p>
+                    </div>
+                    <!-- Feature 10 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-14 h-14 bg-green/10 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green/20 transition">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Smart Excel Output</h4>
+                        <p class="text-xs text-gray-500">Maps to YOUR columns, YOUR format.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROI Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">The math is simple</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Replace manual data entry costs with AI &mdash; at a fraction of the price.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Without CAflow -->
+                    <div class="bg-red-50 rounded-2xl p-8 border border-red-100" data-aos="fade-right">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-red-700">Without CAflow</h3>
+                        </div>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-0.5">&times;</span>
+                                <div><strong class="text-red-700">Article clerk:</strong> Rs 20-25K/month</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-0.5">&times;</span>
+                                <div><strong class="text-red-700">Handles:</strong> 15-20 GSTINs (with errors)</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-0.5">&times;</span>
+                                <div><strong class="text-red-700">Time per GSTIN:</strong> 14-27 hours/month</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-0.5">&times;</span>
+                                <div><strong class="text-red-700">Annual cost:</strong> Rs 2.4-3L/year</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- With CAflow -->
+                    <div class="bg-green/5 rounded-2xl p-8 border-2 border-green" data-aos="fade-left">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-green/20 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-green-dark">With CAflow Pro</h3>
+                        </div>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-start gap-3">
+                                <span class="text-green mt-0.5">&check;</span>
+                                <div><strong class="text-navy">Cost:</strong> Rs 9,999/year (Rs 833/month)</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green mt-0.5">&check;</span>
+                                <div><strong class="text-navy">Handles:</strong> 200 GSTINs (10x more)</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green mt-0.5">&check;</span>
+                                <div><strong class="text-navy">Time per GSTIN:</strong> 10-minute review</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green mt-0.5">&check;</span>
+                                <div><strong class="text-navy">Per GSTIN cost:</strong> Rs 50/year</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="text-center mt-10">
+                    <p class="text-lg font-semibold text-navy">Handle 3x more GSTINs with the same team. <span class="text-green">At Rs 833/month.</span></p>
+                    <p class="text-sm text-gray-500 mt-2">Free tier available: 10 GSTINs + automated document collection via WhatsApp, forever. Start there.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Teaser -->
+        <section class="py-8 bg-[#FAFAFA]">
+            <div class="max-w-2xl mx-auto px-4">
+                <div class="bg-white rounded-2xl p-8 border border-green/20 shadow-sm text-center" data-aos="fade-up">
+                    <p class="text-sm text-gray-500 mb-2">Simple, flat annual pricing</p>
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
+                        <div>
+                            <span class="text-3xl font-extrabold text-navy">Rs 0</span>
+                            <span class="text-sm text-gray-500"> / forever</span>
+                        </div>
+                        <span class="hidden sm:inline text-gray-300">|</span>
+                        <p class="text-sm text-gray-600">Free for 10 GSTINs. Paid plans from <strong class="text-navy">Rs 4,999/yr</strong></p>
+                    </div>
+                    <a href="#pricing" class="inline-flex items-center gap-1 text-green font-semibold text-sm hover:gap-2 transition-all">
+                        View All Plans <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competitor Comparison -->
+        <section class="py-20 bg-[#FAFAFA]">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">How CAflow compares</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">The only platform that combines AI extraction + WhatsApp workflow + GST filing.</p>
+                </div>
+                <div class="overflow-x-auto" data-aos="fade-up">
+                    <table class="w-full bg-white rounded-2xl border border-gray-100 shadow-sm text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-100">
+                                <th class="text-left p-4 font-semibold text-gray-500 w-1/5">Feature</th>
+                                <th class="p-4 font-bold text-green bg-green/5 w-1/5">CAflow</th>
+                                <th class="p-4 font-semibold text-gray-700 w-1/5">Tally-Based GST Tools</th>
+                                <th class="p-4 font-semibold text-gray-700 w-1/5">Enterprise GST Platforms</th>
+                                <th class="p-4 font-semibold text-gray-700 w-1/5">Desktop CA Software</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-50">
+                            <tr>
+                                <td class="p-4 font-medium text-navy">Automated Document Collection via WhatsApp</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; Free on all plans</span></td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">AI Invoice Extraction</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; Any format</span></td>
+                                <td class="p-4 text-center text-gray-500">Tally OCR only</td>
+                                <td class="p-4 text-center text-gray-500">Limited</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">WhatsApp Ingestion</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; Native</span></td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">Bank Statement Auto-Categorize</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; + Learning</span></td>
+                                <td class="p-4 text-center text-gray-500">Basic</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-gray-500">Manual</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">Tally Direct Sync</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003;</span></td>
+                                <td class="p-4 text-center text-green font-bold">&#10003;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-green font-bold">&#10003;</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">25+ Pre-Filing Validations</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003;</span></td>
+                                <td class="p-4 text-center text-gray-500">Basic</td>
+                                <td class="p-4 text-center text-gray-500">Some</td>
+                                <td class="p-4 text-center text-gray-500">Basic</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">AI Morning Briefing</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003;</span></td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">WhatsApp Task Board</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; 8 commands</span></td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">GSTR-2B Reconciliation</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; Auto</span></td>
+                                <td class="p-4 text-center text-green font-bold">&#10003;</td>
+                                <td class="p-4 text-center text-green font-bold">&#10003;</td>
+                                <td class="p-4 text-center text-green font-bold">&#10003;</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">Custom Excel Output</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; Your format</span></td>
+                                <td class="p-4 text-center text-gray-500">Template</td>
+                                <td class="p-4 text-center text-gray-500">Template</td>
+                                <td class="p-4 text-center text-gray-500">Template</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">Pricing</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">Free &mdash; Rs 14,999/yr</span></td>
+                                <td class="p-4 text-center text-gray-700">Rs 8,000-12,000/yr</td>
+                                <td class="p-4 text-center text-gray-700">Rs 30,000+/yr</td>
+                                <td class="p-4 text-center text-gray-700">Rs 7,000-15,000/yr</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-navy">Free Tier</td>
+                                <td class="p-4 text-center bg-green/5"><span class="text-green font-bold">&#10003; 10 GSTINs forever</span></td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                                <td class="p-4 text-center text-red-400">&#10007;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Signals -->
+        <section class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="w-14 h-14 bg-green/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">DPDP Compliant</h4>
+                        <p class="text-xs text-gray-500">Data encrypted in transit &amp; at rest. AWS India servers.</p>
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 bg-green/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Your Data, Your Control</h4>
+                        <p class="text-xs text-gray-500">Never shared with other CAs. Export or delete anytime.</p>
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 bg-green/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">10-Minute Setup</h4>
+                        <p class="text-xs text-gray-500">No software to install. No server. No IT team needed.</p>
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 bg-green/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm mb-1">Multi-User Support</h4>
+                        <p class="text-xs text-gray-500">Staff can review &amp; process. Only you file &amp; approve.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="py-20 bg-[#FAFAFA]">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">Simple, flat annual pricing</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">No per-filing charges. No hidden fees. Start free, unlock more features as you grow.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Free -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-lg font-bold text-navy mb-1">Free Forever</h3>
+                        <p class="text-xs text-gray-500 mb-4">Start here. No credit card.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-navy">Rs 0</span>
+                            <span class="text-sm text-gray-500">/forever</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-gray-600 mb-8">
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>10 GSTINs</strong></li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 1 user</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> AI Invoice Extraction (PDF + Photo)</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Auto Document Chasing</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> GST Filing (GSTR-1 + 3B)</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> GSTR-2B Reconciliation</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> WhatsApp Task Board</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> No expiry</li>
+                        </ul>
+                        <a href="https://wa.me/919164901057?text=START" target="_blank"
+                            class="block w-full text-center bg-gray-100 hover:bg-gray-200 text-navy font-semibold py-3 rounded-lg transition">
+                            Get Started Free
+                        </a>
+                    </div>
+                    <!-- Starter -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="text-lg font-bold text-navy mb-1">Starter</h3>
+                        <p class="text-xs text-gray-500 mb-4">Growing practice</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-navy">Rs 4,999</span>
+                            <span class="text-sm text-gray-500">/year</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-gray-600 mb-8">
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>50 GSTINs</strong></li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 1 user</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Everything in Free, plus:</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Client Excel Ingestion</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Tally Export Ingestion</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Bank Statement Processing</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 25+ Pre-Filing Validations</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Smart Excel Output</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Email support</li>
+                        </ul>
+                        <a href="https://wa.me/919164901057?text=STARTER" target="_blank"
+                            class="block w-full text-center bg-gray-100 hover:bg-gray-200 text-navy font-semibold py-3 rounded-lg transition">
+                            Choose Starter
+                        </a>
+                    </div>
+                    <!-- Professional (Popular) -->
+                    <div class="bg-white rounded-2xl p-6 border-2 border-green shadow-lg relative" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="popular-badge">
+                            <span class="bg-green text-white text-xs font-bold px-4 py-1 rounded-full shadow-md">MOST POPULAR</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-1">Professional</h3>
+                        <p class="text-xs text-gray-500 mb-4">Best value &mdash; Rs 50/GSTIN/year</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-navy">Rs 9,999</span>
+                            <span class="text-sm text-gray-500">/year</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-gray-600 mb-8">
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>200 GSTINs</strong></li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>2 users</strong></li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Everything in Starter, plus:</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Tally Direct Sync (auto-pull)</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> AI Morning Briefing</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Bank Reconciliation (BRS)</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Priority support</li>
+                        </ul>
+                        <a href="https://wa.me/919164901057?text=PRO" target="_blank"
+                            class="block w-full text-center bg-green hover:bg-green-dark text-white font-semibold py-3 rounded-lg transition shadow-md">
+                            Choose Professional
+                        </a>
+                    </div>
+                    <!-- Enterprise -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                        <h3 class="text-lg font-bold text-navy mb-1">Enterprise</h3>
+                        <p class="text-xs text-gray-500 mb-4">Large practices</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-navy">Rs 14,999</span>
+                            <span class="text-sm text-gray-500">/year</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-gray-600 mb-8">
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>500 GSTINs</strong></li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>3 users</strong></li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Everything in Professional, plus:</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Predictive Client Reliability</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Custom Integrations</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Dedicated support</li>
+                        </ul>
+                        <a href="https://wa.me/919164901057?text=ENTERPRISE" target="_blank"
+                            class="block w-full text-center bg-gray-100 hover:bg-gray-200 text-navy font-semibold py-3 rounded-lg transition">
+                            Choose Enterprise
+                        </a>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-8">Extra users: Rs 1,999/user/year on any paid plan. Automated document collection via WhatsApp is free on all plans &mdash; including Free Forever.</p>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">What CAs are saying</h2>
+                    <p class="text-gray-600 max-w-xl mx-auto">Early adopters on why they switched to CAflow.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-[#FAFAFA] rounded-2xl p-8 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center gap-1 mb-4">
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-6">"14 hours of data entry replaced with 10-minute review. My article clerks now focus on reconciliation and advisory instead of typing invoice numbers all day."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-bold text-sm">RK</div>
+                            <div>
+                                <div class="font-semibold text-navy text-sm">CA Rajesh K.</div>
+                                <div class="text-xs text-gray-500">Practice with 80+ GSTINs, Bangalore</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#FAFAFA] rounded-2xl p-8 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center gap-1 mb-4">
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-6">"Bank statement categorization alone saves me 3 hours per client per month. And the WhatsApp suspense queries mean I don't have to chase clients for clarifications anymore."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-bold text-sm">SP</div>
+                            <div>
+                                <div class="font-semibold text-navy text-sm">CA Sunita P.</div>
+                                <div class="text-xs text-gray-500">Solo practitioner, 45 GSTINs, Mumbai</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#FAFAFA] rounded-2xl p-8 border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center gap-1 mb-4">
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-6">"The morning briefing tells me exactly what to do first. I used to spend 30 minutes every morning just figuring out which clients need attention. Now it's on my phone at 9 AM."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-bold text-sm">AM</div>
+                            <div>
+                                <div class="font-semibold text-navy text-sm">CA Anil M.</div>
+                                <div class="text-xs text-gray-500">Partner, 150+ GSTINs, Delhi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-[#FAFAFA]">
+            <div class="max-w-3xl mx-auto px-4">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">Frequently asked questions</h2>
+                    <p class="text-gray-600">Everything you need to know about CAflow.</p>
+                </div>
+                <div class="space-y-3">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">How accurate is the AI extraction? What if it makes mistakes?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Our AI achieves 95%+ accuracy on invoice extraction. But we NEVER file without your review &mdash; every extraction goes to your dashboard for approval. You see confidence scores per field (green = high, yellow = review, red = manual entry). Fix any errors in 2 clicks. Over time, the AI learns your clients' patterns and accuracy improves further.
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">How does bank statement categorization work?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            CAflow auto-categorizes transactions into Sales, Purchase, Expense, Salary, EMI, Interest, Statutory, Bank Charges, etc. When unsure, it marks the item as SUSPENSE and sends your client a WhatsApp message asking for clarification (e.g., "Rs 45,000 from RAJESH TRADERS &mdash; Sales or Purchase?"). CAflow has a per-client learning loop: once you correct a mapping, it remembers for next month. Month 2 is more accurate than month 1.
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">Will CAflow actually file my GST returns, or just prepare the data?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Both. CAflow extracts, validates, and prepares GSTR-1 and GSTR-3B data. When you're ready to file, it connects to the GST portal via GSP API to save, submit, and file &mdash; with your OTP and PAN confirmation. You stay in control of the filing step. CAflow also auto-downloads GSTR-2B for reconciliation.
+                        </div>
+                    </div>
+                    <!-- FAQ 4 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">Does it work with my Tally setup?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Yes, three ways: (1) Clients forward Tally export Excel on WhatsApp &mdash; AI parses any Tally format (Sales Register, Day Book, GSTR-1 report). (2) Install our 2-minute sync script on the machine running Tally &mdash; data flows daily, no manual export. Works with TallyPrime 4.x and 5.x. (3) Clients send their own Excel in any format &mdash; AI maps columns automatically, no template required.
+                        </div>
+                    </div>
+                    <!-- FAQ 5 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">Does it work with all banks for statement processing?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Yes. Our AI handles PDF and Excel statements from all major Indian banks &mdash; SBI, HDFC, ICICI, Kotak, Axis, PNB, BOB, and more. Each bank's format is different (column order, narration style, date format) &mdash; CAflow handles all of them. If you have a bank we haven't seen before, send us one statement and we'll add support within a day.
+                        </div>
+                    </div>
+                    <!-- FAQ 6 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">My clients send Excel files in completely different formats. Can CAflow handle this?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Yes, this is exactly what our AI column-mapping is built for. Client A calls it "Invoice No." while Client B calls it "Bill Number" and Client C has it in column F with no header &mdash; AI figures it out. It handles multi-sheet workbooks, subtotal rows, summary sections, and even Hindi column headers. The more varied Excel files you give us, the better it performs.
+                        </div>
+                    </div>
+                    <!-- FAQ 7 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">How long does it take to set up?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            WhatsApp-based: 10 minutes. Send START, complete setup, start forwarding documents. Tally sync: 2 minutes to install the script. CA dashboard: instant access after onboarding. Your first AI Morning Briefing arrives the next morning at 9 AM. No software to install, no server to maintain, no IT team.
+                        </div>
+                    </div>
+                    <!-- FAQ 8 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">Is my client data safe? Where is it stored?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            All data is encrypted in transit (HTTPS/TLS) and at rest. Stored on AWS servers in India. We follow DPDP Act 2023 guidelines &mdash; explicit consent tracking, opt-out support, data retention policies. You can anonymize client names during the pilot if preferred. We never share your data with other CAs or third parties. Your data is YOUR data.
+                        </div>
+                    </div>
+                    <!-- FAQ 9 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">What if my client doesn't use WhatsApp?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Clients don't need WhatsApp to use CAflow. YOU forward their documents on WhatsApp (or upload directly in the dashboard). Clients only use WhatsApp if they want to forward docs directly to CAflow, or if CAflow sends them a suspense query about a bank transaction. Email channel coming soon.
+                        </div>
+                    </div>
+                    <!-- FAQ 10 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">How does CAflow pricing work? Is there a free tier?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Yes &mdash; Free Forever: 10 GSTINs, 1 user, core features (AI extraction, document chasing, GST filing, reconciliation), no credit card, no expiry. When you grow beyond 10 GSTINs, paid tiers unlock advanced features: Starter Rs 4,999/yr (50 GSTINs + Excel/Tally ingestion + bank statements), Pro Rs 9,999/yr (200 GSTINs, 2 users + Tally sync + AI briefing), Enterprise Rs 14,999/yr (500 GSTINs, 3 users + predictive analytics). Pro = 200 GSTINs for Rs 9,999/yr = Rs 50/GSTIN/year. An article clerk costs Rs 20-25K/month for 15-20 GSTINs with errors.
+                        </div>
+                    </div>
+                    <!-- FAQ 11 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">What happens if I outgrow the Free tier?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Upgrade to a paid annual tier &mdash; Starter (50 GSTINs, Rs 4,999/yr), Professional (200, Rs 9,999/yr), or Enterprise (500, Rs 14,999/yr). Free compliance reminders continue forever either way. No lock-in &mdash; annual billing, cancel anytime. Your data remains accessible after cancellation.
+                        </div>
+                    </div>
+                    <!-- FAQ 12 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">Can my article clerks / staff also use CAflow?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Yes. User limits per tier: Free/Starter = 1 user, Pro = 2, Enterprise = 3. Extra users at Rs 1,999/user/yr. Each staff gets their own dashboard login. You control what they see. Staff can review extractions, process bank statements, manage clients &mdash; only you can file returns and approve billing.
+                        </div>
+                    </div>
+                    <!-- FAQ 13 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">Can I customize the Excel output to match MY existing format?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Yes. During onboarding, share your GSTR-1 working Excel (the template you currently fill in). CAflow maps its output to YOUR columns, YOUR sheet structure, YOUR format. You don't change your workflow &mdash; CAflow adapts to you.
+                        </div>
+                    </div>
+                    <!-- FAQ 14 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">What about compliance reminders?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Free forever. Auto-chase clients for GSTR-1, 3B, TDS, PT documents via WhatsApp. Configurable schedules, deadline tracking, document storage. No limit on clients. No credit card needed. This is your entry point &mdash; start using it today.
+                        </div>
+                    </div>
+                    <!-- FAQ 15 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <button class="w-full flex items-center justify-between p-5 text-left">
+                            <span class="font-semibold text-navy text-sm pr-4">How is CAflow different from other GST tools in the market?</span>
+                            <svg class="w-5 h-5 text-gray-400 flex-shrink-0 faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+                            Most GST tools in the market are good at what they do &mdash; Tally integration, portal-based filing, or basic data extraction. CAflow takes a fundamentally different approach: <strong>AI-first and WhatsApp-native.</strong> Where traditional tools require you to export data from Tally, upload to a portal, and manually check for errors, CAflow lets you forward documents on WhatsApp and get back validated, clean data. No other tool combines AI extraction from any format + bank auto-categorization that learns + Tally sync + 25+ validations + WhatsApp task board + AI morning briefing in one platform. We recommend you try CAflow alongside your current tools &mdash; start free with 10 GSTINs and see the difference.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-4">
+                    Ready to stop typing invoices?
+                </h2>
+                <p class="text-lg text-gray-600 mb-4 max-w-2xl mx-auto">
+                    Start with 10 GSTINs free. Core features included. No credit card. No software to install. Setup in 10 minutes on WhatsApp.
+                </p>
+                <p class="text-sm text-gray-500 mb-8 italic">
+                    First 20 CAs get Founding Partner status &mdash; lifetime free + priority support + feature input.
+                </p>
+                <a href="https://wa.me/919164901057?text=START" target="_blank"
+                    class="bg-green hover:bg-green-dark text-white text-lg font-bold py-4 px-12 rounded-xl transition shadow-lg shadow-green/20 transform hover:-translate-y-0.5 inline-flex items-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Start Free on WhatsApp
+                </a>
+                <p class="mt-4 text-xs text-gray-400">Or email <a href="mailto:contact@caflow.in" class="text-green hover:underline">contact@caflow.in</a> for a guided demo.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+                <div>
+                    <img src="./caflow_logo.png" alt="CAflow" class="h-10 w-auto mb-4 brightness-200">
+                    <p class="text-sm font-medium text-gray-300">
+                        CAflow&trade; is a product of OTD Business Solutions LLP.
+                    </p>
+                    <p class="text-xs mt-2 leading-relaxed">
+                        Registered Address: #1974B, 15th Cross, 24th Main,<br>
+                        Sector-1, HSR Layout, Bengaluru &ndash; 560102<br>
+                        GSTIN: 29AAFFO9728C1Z0
+                    </p>
+                    <p class="text-xs mt-2">
+                        <a href="mailto:contact@caflow.in" class="hover:text-white transition">contact@caflow.in</a>
+                    </p>
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-4 mt-4">
+                        <a href="https://www.linkedin.com/company/otdbusiness" target="_blank" class="text-gray-500 hover:text-white transition" title="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="https://x.com/otdbusiness" target="_blank" class="text-gray-500 hover:text-white transition" title="X (Twitter)">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/otdbusiness" target="_blank" class="text-gray-500 hover:text-white transition" title="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3 text-sm">
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-1">Links</span>
+                    <a href="#features" class="hover:text-white transition">Features</a>
+                    <a href="#pricing" class="hover:text-white transition">Pricing</a>
+                    <a href="#faq" class="hover:text-white transition">FAQ</a>
+                    <a href="./privacy_policy.html" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="./caflow_terms.html" class="hover:text-white transition">Terms of Service</a>
+                    <a href="https://otdbusiness.com" target="_blank" class="hover:text-white transition">OTD Business Solutions</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-xs text-gray-500">
+                &copy; 2026 OTD Business Solutions LLP. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white border-t border-gray-200 px-4 py-3 flex items-center justify-between shadow-lg">
+        <div>
+            <p class="text-sm font-bold text-navy">Free forever &mdash; 10 GSTINs</p>
+            <p class="text-xs text-gray-500">No credit card required</p>
+        </div>
+        <a href="https://wa.me/919164901057?text=START" target="_blank"
+            class="bg-green hover:bg-green-dark text-white font-bold py-2.5 px-6 rounded-lg transition text-sm">
+            Start Free
+        </a>
+    </div>
+
+    <!-- Floating WhatsApp CTA -->
+    <a href="https://wa.me/919164901057?text=START" target="_blank"
+        class="fixed bottom-20 md:bottom-6 right-6 z-50 bg-green hover:bg-green-dark text-white rounded-full p-4 shadow-2xl shadow-green/30 transition-all hover:scale-110 float-animation"
+        title="Chat on WhatsApp">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // AOS Init
+        AOS.init({ duration: 600, once: true, offset: 80 });
+
+        // FAQ with smooth scrollHeight transitions
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.faq-item button');
+            if (!btn) return;
+            const item = btn.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const isActive = item.classList.contains('active');
+
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-item.active').forEach(function(other) {
+                if (other !== item) {
+                    other.classList.remove('active');
+                    other.querySelector('.faq-answer').style.maxHeight = '0';
+                }
+            });
+
+            if (isActive) {
+                item.classList.remove('active');
+                answer.style.maxHeight = '0';
+            } else {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        });
+
+        // Scroll-spy for nav
+        const navSections = ['features', 'how-it-works', 'pricing', 'faq'];
+        const navObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                const navLink = document.getElementById('nav-' + entry.target.id);
+                if (navLink) {
+                    if (entry.isIntersecting) {
+                        // Remove active from all
+                        navSections.forEach(function(s) {
+                            const link = document.getElementById('nav-' + s);
+                            if (link) link.classList.remove('nav-active');
+                        });
+                        navLink.classList.add('nav-active');
+                    }
+                }
+            });
+        }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+        navSections.forEach(function(id) {
+            const section = document.getElementById(id);
+            if (section) navObserver.observe(section);
+        });
+    </script>
+</body>
+
+</html>
